@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10121a">
+    <meta name="description" content="A calm, focused space to organize your day with TaskFlow.">
+    <title>TaskFlow — Make room for what matters</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="TaskFlow home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 12.5 9.2 17 19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>taskflow<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          Your personal workspace
+        </div>
+      </header>
+
+      <main>
+        <section class="welcome" aria-labelledby="page-title">
+          <div class="welcome-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MORE FOCUSED</p>
+            <h1 id="page-title">Make room for<br><span>what really matters.</span></h1>
+            <p class="welcome-description">One thing at a time. You've got this.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-sparkle sparkle-one">✳</div>
+            <div class="art-sparkle sparkle-two">✦</div>
+            <div class="art-center">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M18 33.5 27 43l20-22" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Task statistics">
+          <article class="stat-card">
+            <div class="stat-heading"><span class="stat-icon icon-total" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M6 4.5h10M6 10h10M6 15.5h10M3.5 4.5h.01M3.5 10h.01M3.5 15.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span><span>Total tasks</span></div>
+            <p class="stat-value" id="total-count">0</p>
+            <p class="stat-caption">A fresh start</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading"><span class="stat-icon icon-completed" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="m4.5 10.5 3.7 3.7 7.3-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span>Completed</span></div>
+            <p class="stat-value" id="completed-count">0</p>
+            <p class="stat-caption">Look at you go</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading"><span class="stat-icon icon-remaining" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="M10 6v4.3l2.8 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span>Remaining</span></div>
+            <p class="stat-value" id="remaining-count">0</p>
+            <p class="stat-caption">One step at a time</p>
+          </article>
+        </section>
+
+        <section class="task-panel" aria-labelledby="tasks-heading">
+          <div class="panel-top">
+            <div>
+              <p class="eyebrow panel-eyebrow">YOUR DAY, YOUR PACE</p>
+              <h2 id="tasks-heading">Your tasks<span class="heading-period">.</span></h2>
+            </div>
+            <div class="progress-summary" aria-live="polite">
+              <span class="progress-number" id="progress-label">0%</span>
+              <span class="progress-copy">completed</span>
+            </div>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+
+          <form class="task-form" id="task-form">
+            <label class="sr-only" for="task-input">Add a task</label>
+            <span class="input-sparkle" aria-hidden="true">✦</span>
+            <input id="task-input" name="task" type="text" maxlength="240" placeholder="What would you like to get done?" autocomplete="off">
+            <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+          </form>
+
+          <p class="storage-notice" id="storage-notice" role="status" hidden></p>
+
+          <div class="list-toolbar">
+            <div class="filter-tabs" role="group" aria-label="Filter tasks">
+              <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span id="all-filter-count">0</span></button>
+              <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+              <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+            </div>
+            <span class="list-hint" id="list-hint">Your list is looking peaceful.</span>
+          </div>
+
+          <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M14 13h20M14 20h20M14 27h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7.5h30v33H9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m29 34 3 3 7-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="empty-title" id="empty-title">A clear page feels good.</p>
+            <p class="empty-description" id="empty-description">Add your first task above and make today yours.</p>
+          </div>
+          <div class="panel-footer">
+            <span><span class="footer-sparkle" aria-hidden="true">✦</span> Small steps still move you forward.</span>
+            <span class="saved-indicator"><span class="saved-dot" aria-hidden="true"></span> Saved on this device</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">Made for your next little win <span aria-hidden="true">✳</span></footer>
+    </div>
+  </body>
+</html>
